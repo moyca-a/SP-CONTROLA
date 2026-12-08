@@ -3,107 +3,156 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050608">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="SP Controla: acompanhe o que acontece em São Paulo.">
-  <title>SP Controla | Sua cidade em tempo real</title>
+  <title>SP Controla | São Paulo conectada</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Intro visual. A animação termina sozinha; não depende de JavaScript. -->
-  <div class="intro" aria-hidden="true">
-    <div class="intro-glow"></div>
-    <img src="logo.png" alt="" class="intro-logo">
-    <span class="intro-wordmark">SP <b>CONTROLA</b></span>
-  </div>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="SP Controla, início">
+      <img src="logo.png" alt="Logo SP Controla">
+      <span>SP <b>CONTROLA</b></span>
+    </a>
+    <nav class="top-links" aria-label="Navegação">
+      <button data-page="about">Sobre nós</button>
+      <button data-page="chat">Chat</button>
+      <button data-page="profile">Perfil</button>
+    </nav>
+    <div class="account-actions">
+      <button class="login-link" data-page="login">Entrar</button>
+      <button class="register-link" data-page="register">Cadastrar <span>↗</span></button>
+    </div>
+  </header>
 
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="SP Controla, início">
-        <img src="logo.png" alt="Logo SP Controla">
-        <span>SP <b>CONTROLA</b></span>
-      </a>
-
-      <nav class="account-nav" aria-label="Navegação da conta">
-        <a href="#sobre">Sobre nós</a>
-        <a href="#entrar">Entrar</a>
-        <a class="register-link" href="#cadastrar">Cadastrar <span>↗</span></a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div class="eyebrow"><span class="status-dot"></span> SÃO PAULO, CONECTADA</div>
+  <main id="app">
+    <section class="page active" id="page-home" data-screen="home">
+      <div class="home-intro">
+        <div class="eyebrow"><i></i> SÃO PAULO, CONECTADA</div>
         <h1>A cidade acontece.<br><span>Você fica sabendo.</span></h1>
-        <p class="hero-copy">O que acontece no seu bairro também importa para a cidade inteira.</p>
+        <p>O que acontece no seu bairro também importa para a cidade inteira.</p>
+      </div>
 
-        <form class="search-wrap" role="search">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input type="search" placeholder="Pesquise por bairro, rua ou assunto..." aria-label="Pesquisar">
-          <button type="button" aria-label="Pesquisar">Buscar <span>↗</span></button>
-        </form>
+      <form class="search-wrap" id="searchForm" role="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input type="search" id="searchInput" placeholder="Pesquise por bairro, rua ou assunto..." aria-label="Pesquisar">
+        <button class="search-submit" type="submit">Buscar <span>↗</span></button>
+        <button class="search-expand" id="searchExpand" type="button" aria-label="Abrir pesquisa">
+          <span class="search-icon"></span>
+        </button>
+      </form>
 
-        <p class="access-note"><span class="lock-icon">⌑</span> Para ter acesso às publicações e às funções do site, você precisa <a href="#cadastrar">se cadastrar</a>.</p>
-      </section>
-
-      <section class="highlights" aria-label="Destaques da comunidade">
+      <section class="suggestions" aria-label="Sugestões">
         <div class="section-heading">
-          <div><span class="eyebrow">O QUE ESTÁ EM ALTA</span><h2>Em destaque</h2></div>
-          <a href="#explorar" class="subtle-link">Explorar <span>↗</span></a>
+          <div><span class="eyebrow">EXPLORE SÃO PAULO</span><h2>Em destaque</h2></div>
+          <span class="muted-note">ATALHOS</span>
         </div>
-        <div class="highlight-grid">
-          <article class="highlight-card">
-            <div class="card-top"><span class="mini-icon">✳</span><span class="trend">EM ALTA</span></div>
-            <strong>Mais populares</strong>
-            <p>Publicações que estão movimentando a cidade.</p>
-            <span class="card-arrow">↗</span>
-          </article>
-          <article class="highlight-card">
-            <div class="card-top"><span class="mini-icon">◎</span><span class="trend">COMUNIDADE</span></div>
-            <strong>Mais comentadas</strong>
-            <p>Conversas que ganharam destaque nos bairros.</p>
-            <span class="card-arrow">↗</span>
-          </article>
-          <article class="highlight-card">
-            <div class="card-top"><span class="mini-icon">◷</span><span class="trend">ÚLTIMOS 30 DIAS</span></div>
-            <strong>Em evidência</strong>
-            <p>Assuntos relevantes que marcaram o último mês.</p>
-            <span class="card-arrow">↗</span>
-          </article>
+        <div class="suggestion-row">
+          <button class="suggestion-card" data-filter="Mais populares"><span class="suggestion-symbol">↗</span><span><b>Populares</b><small>Mais vistos</small></span></button>
+          <button class="suggestion-card" data-filter="Mais comentadas"><span class="suggestion-symbol">◎</span><span><b>Conversas</b><small>Mais comentadas</small></span></button>
+          <button class="suggestion-card" data-filter="Recentes"><span class="suggestion-symbol">◷</span><span><b>Recentes</b><small>Novas publicações</small></span></button>
         </div>
       </section>
 
-      <section class="feed-preview" id="explorar">
+      <section class="feed" id="feed">
         <div class="section-heading feed-heading">
           <div><span class="eyebrow">ACOMPANHE A CIDADE</span><h2>O que está acontecendo</h2></div>
-          <span class="feed-caption"><i></i> Visão geral de São Paulo</span>
+          <span class="feed-location"><i></i> São Paulo</span>
         </div>
-        <div class="locked-feed">
-          <div class="lock-orbit"><span>⌑</span></div>
-          <h3>Tem muita coisa acontecendo por aqui.</h3>
-          <p>Crie sua conta para acompanhar publicações, conversar com moradores e participar da comunidade.</p>
-          <a href="#cadastrar" class="primary-cta">Criar minha conta <span>↗</span></a>
-          <span class="locked-footnote">É rápido e gratuito</span>
+        <div class="feed-filters" aria-label="Filtros de publicações">
+          <button class="filter active" data-filter="Todas">Todas</button>
+          <button class="filter" data-filter="Trânsito">Trânsito</button>
+          <button class="filter" data-filter="Infraestrutura">Infraestrutura</button>
+          <button class="filter" data-filter="Segurança">Segurança</button>
+          <button class="filter" data-filter="Eventos">Eventos</button>
         </div>
+
+        <article class="post-card">
+          <div class="post-top">
+            <div class="avatar">SP</div>
+            <div class="post-author"><b>Comunidade SP</b><small>Publicação demonstrativa · agora</small></div>
+            <span class="post-category">TRÂNSITO</span>
+          </div>
+          <p class="post-copy">Este é um exemplo de como as publicações vão aparecer no feed. Relatos, avisos e informações compartilhadas por moradores de São Paulo.</p>
+          <div class="post-place">⌖ <span>São Paulo · Local demonstrativo</span></div>
+          <div class="post-actions"><button>♡ <span>Curtir</span></button><button>◯ <span>Comentar</span></button><button>↗ <span>Compartilhar</span></button></div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-top">
+            <div class="avatar avatar-alt">SP</div>
+            <div class="post-author"><b>Comunidade SP</b><small>Publicação demonstrativa · há pouco</small></div>
+            <span class="post-category">INFRAESTRUTURA</span>
+          </div>
+          <p class="post-copy">Aqui também poderão aparecer atualizações sobre ruas, iluminação, serviços públicos, eventos e outros assuntos importantes para a cidade.</p>
+          <div class="post-place">⌖ <span>São Paulo · Local demonstrativo</span></div>
+          <div class="post-actions"><button>♡ <span>Curtir</span></button><button>◯ <span>Comentar</span></button><button>↗ <span>Compartilhar</span></button></div>
+        </article>
       </section>
-    </main>
+    </section>
 
-    <footer id="sobre">
-      <span>© 2026 SP Controla</span>
-      <span>Feito para conectar São Paulo.</span>
-    </footer>
-  </div>
+    <section class="page interior-page" id="page-about" data-screen="about" hidden>
+      <button class="back-button" data-page="home">← Voltar ao início</button>
+      <div class="page-kicker">SP CONTROLA / SOBRE</div>
+      <h1 class="page-title">Sobre <span>nós.</span></h1>
+      <p class="about-lead">Uma cidade mais conectada começa quando a informação circula.</p>
+      <div class="about-content">
+        <h2>O que é o SP Controla?</h2>
+        <p>O SP Controla é uma plataforma comunitária criada para aproximar os moradores de São Paulo e facilitar o compartilhamento de informações sobre o cotidiano da cidade.</p>
+        <h2>Como nasceu</h2>
+        <p>A proposta surgiu da ideia de transformar relatos locais em informação acessível. Aquilo que acontece em uma rua, bairro ou região pode ser importante para muitas outras pessoas.</p>
+        <h2>Nosso objetivo</h2>
+        <p>Reunir publicações, conversas e avisos em um só lugar, dando visibilidade aos assuntos que fazem parte da vida urbana: mobilidade, infraestrutura, segurança, serviços, eventos e muito mais.</p>
+        <h2>Uma cidade feita por quem vive nela</h2>
+        <p>O SP Controla valoriza a participação dos moradores. Cada pessoa pode contribuir compartilhando informações úteis e acompanhando o que acontece ao seu redor.</p>
+      </div>
+    </section>
 
-  <nav class="dock" aria-label="Menu principal">
-    <a class="dock-item active" href="#"><span class="dock-icon">⌂</span><small>Início</small></a>
-    <a class="dock-item" href="#filtros"><span class="dock-icon">☷</span><small>Filtros</small></a>
-    <a class="dock-item" href="#mapa"><span class="dock-icon">⌖</span><small>Mapa</small></a>
-    <a class="publish-button" href="#publicar" aria-label="Publicar"><span>＋</span></a>
-    <a class="dock-item" href="#chat"><span class="dock-icon">▤</span><small>Chat</small></a>
-    <a class="dock-item" href="#perfil"><span class="dock-icon">◉</span><small>Perfil</small></a>
-    <a class="dock-item" href="#configuracoes"><span class="dock-icon">⚙</span><small>Ajustes</small></a>
+    <section class="page interior-page" id="page-chat" data-screen="chat" hidden>
+      <button class="back-button" data-page="home">← Voltar ao início</button>
+      <div class="page-kicker">SP CONTROLA / MENSAGENS</div>
+      <h1 class="page-title">Chat<span>.</span></h1>
+      <p class="page-description">Suas conversas em um só lugar.</p>
+      <div class="empty-state"><div class="empty-icon">▤</div><h2>Suas conversas aparecerão aqui</h2><p>Quando você começar uma conversa com alguém da comunidade, ela ficará disponível nesta tela.</p><button class="outline-button" data-page="conversations">Ver conversas</button></div>
+    </section>
+
+    <section class="page interior-page" id="page-conversations" data-screen="conversations" hidden>
+      <button class="back-button" data-page="home">← Voltar ao início</button>
+      <div class="page-kicker">SP CONTROLA / MENSAGENS</div>
+      <h1 class="page-title">Conversas<span>.</span></h1>
+      <div class="empty-state"><div class="empty-icon">◎</div><h2>Nenhuma conversa por enquanto</h2><p>As conversas iniciadas com outros moradores serão listadas nesta página.</p></div>
+    </section>
+
+    <section class="page interior-page" id="page-profile" data-screen="profile" hidden>
+      <button class="back-button" data-page="home">← Voltar ao início</button>
+      <div class="page-kicker">SP CONTROLA / CONTA</div>
+      <h1 class="page-title">Meu perfil<span>.</span></h1>
+      <div class="profile-hero"><div class="profile-avatar">SP</div><div><h2>Seu perfil</h2><p>Entre ou crie uma conta para configurar suas informações.</p></div></div>
+      <div class="empty-state"><div class="empty-icon">◉</div><h2>Seu espaço na comunidade</h2><p>Suas publicações, informações e atividades ficarão reunidas nesta página.</p><button class="outline-button" data-page="login">Entrar na conta</button></div>
+    </section>
+
+    <section class="page interior-page" id="page-login" data-screen="login" hidden>
+      <button class="back-button" data-page="home">← Voltar ao início</button>
+      <div class="auth-card"><div class="page-kicker">SP CONTROLA / ACESSO</div><h1 class="page-title">Entrar<span>.</span></h1><label>E-mail<input type="email" placeholder="seuemail@exemplo.com"></label><label>Senha<input type="password" placeholder="Sua senha"></label><button class="primary-button" type="button">Entrar</button><p class="auth-switch">Ainda não tem conta? <button data-page="register">Cadastrar</button></p></div>
+    </section>
+
+    <section class="page interior-page" id="page-register" data-screen="register" hidden>
+      <button class="back-button" data-page="home">← Voltar ao início</button>
+      <div class="auth-card"><div class="page-kicker">SP CONTROLA / ACESSO</div><h1 class="page-title">Criar conta<span>.</span></h1><label>Nome<input type="text" placeholder="Seu nome"></label><label>E-mail<input type="email" placeholder="seuemail@exemplo.com"></label><label>Senha<input type="password" placeholder="Crie uma senha"></label><button class="primary-button" type="button">Cadastrar</button><p class="auth-switch">Já tem conta? <button data-page="login">Entrar</button></p></div>
+    </section>
+  </main>
+
+  <nav class="mobile-dock" aria-label="Menu principal">
+    <button class="dock-item active" data-page="home"><span>⌂</span><small>Início</small></button>
+    <button class="dock-item" data-page="conversations"><span>▤</span><small>Conversas</small></button>
+    <button class="dock-publish" aria-label="Publicar">＋</button>
+    <button class="dock-item" data-page="chat"><span>◯</span><small>Chat</small></button>
+    <button class="dock-item" data-page="profile"><span>◉</span><small>Perfil</small></button>
   </nav>
+  <div class="toast" id="toast" role="status"></div>
 </body>
 </html>
