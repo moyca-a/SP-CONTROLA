@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="SP Controla: acompanhe o que acontece em São Paulo.">
-  <title>SP Controla | São Paulo conectada</title>
+  <meta name="description" content="SP Controla">
+  <title>SP Controla</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,14 +15,17 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" data-page="home" aria-label="SP Controla, início">
-      <img src="logo.png" alt="Logo SP Controla">
+      <img src="logo.png" alt="">
       <span>SP <b>CONTROLA</b></span>
     </a>
-    <nav class="top-links" aria-label="Navegação">
-      <button data-page="about">Sobre nós</button>
-      <button data-page="chat">Chat</button>
-      <button data-page="profile">Perfil</button>
+
+    <nav class="top-links" aria-label="Navegação principal">
+      <button class="nav-button active" data-page="home">Início</button>
+      <button class="nav-button" data-page="chat">Chat</button>
+      <button class="nav-button" data-page="profile">Perfil</button>
+      <button class="nav-button" data-page="about">Sobre</button>
     </nav>
+
     <div class="account-actions">
       <button class="login-link" data-page="login">Entrar</button>
       <button class="register-link" data-page="register">Cadastrar <span>↗</span></button>
@@ -31,37 +34,27 @@
 
   <main id="app">
     <section class="page active" id="page-home" data-screen="home">
-      <div class="home-intro">
-        <div class="eyebrow"><i></i> SÃO PAULO, CONECTADA</div>
-        <h1>A cidade acontece.<br><span>Você fica sabendo.</span></h1>
-        <p>O que acontece no seu bairro também importa para a cidade inteira.</p>
-      </div>
-
       <form class="search-wrap" id="searchForm" role="search">
         <span class="search-icon" aria-hidden="true"></span>
-        <input type="search" id="searchInput" placeholder="Pesquise por bairro, rua ou assunto..." aria-label="Pesquisar">
-        <button class="search-submit" type="submit">Buscar <span>↗</span></button>
+        <input type="search" id="searchInput" placeholder="Pesquisar publicações..." aria-label="Pesquisar publicações">
+        <button class="search-submit" type="submit">Buscar</button>
         <button class="search-expand" id="searchExpand" type="button" aria-label="Abrir pesquisa">
           <span class="search-icon"></span>
         </button>
       </form>
 
-      <section class="suggestions" aria-label="Sugestões">
-        <div class="section-heading">
-          <div><span class="eyebrow">EXPLORE SÃO PAULO</span><h2>Em destaque</h2></div>
-          <span class="muted-note">ATALHOS</span>
-        </div>
+      <section class="quick-section" aria-label="Atalhos do feed">
         <div class="suggestion-row">
-          <button class="suggestion-card" data-filter="Mais populares"><span class="suggestion-symbol">↗</span><span><b>Populares</b><small>Mais vistos</small></span></button>
-          <button class="suggestion-card" data-filter="Mais comentadas"><span class="suggestion-symbol">◎</span><span><b>Conversas</b><small>Mais comentadas</small></span></button>
-          <button class="suggestion-card" data-filter="Recentes"><span class="suggestion-symbol">◷</span><span><b>Recentes</b><small>Novas publicações</small></span></button>
+          <button class="suggestion-card active" data-sort="popular"><span class="suggestion-symbol">↗</span>Populares</button>
+          <button class="suggestion-card" data-sort="comments"><span class="suggestion-symbol">◎</span>Conversas</button>
+          <button class="suggestion-card" data-sort="recent"><span class="suggestion-symbol">◷</span>Recentes</button>
         </div>
       </section>
 
       <section class="feed" id="feed">
-        <div class="section-heading feed-heading">
-          <div><span class="eyebrow">ACOMPANHE A CIDADE</span><h2>O que está acontecendo</h2></div>
-          <span class="feed-location"><i></i> São Paulo</span>
+        <div class="feed-toolbar">
+          <div class="feed-title"><span class="live-dot"></span><h1>Publicações</h1></div>
+          <span class="feed-location">São Paulo</span>
         </div>
         <div class="feed-filters" aria-label="Filtros de publicações">
           <button class="filter active" data-filter="Todas">Todas</button>
@@ -71,78 +64,59 @@
           <button class="filter" data-filter="Eventos">Eventos</button>
         </div>
 
-        <article class="post-card">
-          <div class="post-top">
-            <div class="avatar">SP</div>
-            <div class="post-author"><b>Comunidade SP</b><small>Publicação demonstrativa · agora</small></div>
-            <span class="post-category">TRÂNSITO</span>
-          </div>
-          <p class="post-copy">Este é um exemplo de como as publicações vão aparecer no feed. Relatos, avisos e informações compartilhadas por moradores de São Paulo.</p>
-          <div class="post-place">⌖ <span>São Paulo · Local demonstrativo</span></div>
-          <div class="post-actions"><button>♡ <span>Curtir</span></button><button>◯ <span>Comentar</span></button><button>↗ <span>Compartilhar</span></button></div>
-        </article>
-
-        <article class="post-card">
-          <div class="post-top">
-            <div class="avatar avatar-alt">SP</div>
-            <div class="post-author"><b>Comunidade SP</b><small>Publicação demonstrativa · há pouco</small></div>
-            <span class="post-category">INFRAESTRUTURA</span>
-          </div>
-          <p class="post-copy">Aqui também poderão aparecer atualizações sobre ruas, iluminação, serviços públicos, eventos e outros assuntos importantes para a cidade.</p>
-          <div class="post-place">⌖ <span>São Paulo · Local demonstrativo</span></div>
-          <div class="post-actions"><button>♡ <span>Curtir</span></button><button>◯ <span>Comentar</span></button><button>↗ <span>Compartilhar</span></button></div>
-        </article>
+        <div class="feed-list" id="feedList" aria-live="polite"></div>
+        <div class="feed-empty" id="feedEmpty" aria-label="Feed vazio">
+          <span class="empty-mark">＋</span>
+        </div>
       </section>
     </section>
 
     <section class="page interior-page" id="page-about" data-screen="about" hidden>
-      <button class="back-button" data-page="home">← Voltar ao início</button>
-      <div class="page-kicker">SP CONTROLA / SOBRE</div>
-      <h1 class="page-title">Sobre <span>nós.</span></h1>
-      <p class="about-lead">Uma cidade mais conectada começa quando a informação circula.</p>
-      <div class="about-content">
-        <h2>O que é o SP Controla?</h2>
-        <p>O SP Controla é uma plataforma comunitária criada para aproximar os moradores de São Paulo e facilitar o compartilhamento de informações sobre o cotidiano da cidade.</p>
-        <h2>Como nasceu</h2>
-        <p>A proposta surgiu da ideia de transformar relatos locais em informação acessível. Aquilo que acontece em uma rua, bairro ou região pode ser importante para muitas outras pessoas.</p>
-        <h2>Nosso objetivo</h2>
-        <p>Reunir publicações, conversas e avisos em um só lugar, dando visibilidade aos assuntos que fazem parte da vida urbana: mobilidade, infraestrutura, segurança, serviços, eventos e muito mais.</p>
-        <h2>Uma cidade feita por quem vive nela</h2>
-        <p>O SP Controla valoriza a participação dos moradores. Cada pessoa pode contribuir compartilhando informações úteis e acompanhando o que acontece ao seu redor.</p>
-      </div>
+      <button class="back-button" data-page="home">← Início</button>
+      <h1 class="page-title">Sobre <span>o projeto</span></h1>
+      <div class="simple-panel"><p>SP Controla</p></div>
     </section>
 
     <section class="page interior-page" id="page-chat" data-screen="chat" hidden>
-      <button class="back-button" data-page="home">← Voltar ao início</button>
-      <div class="page-kicker">SP CONTROLA / MENSAGENS</div>
-      <h1 class="page-title">Chat<span>.</span></h1>
-      <p class="page-description">Suas conversas em um só lugar.</p>
-      <div class="empty-state"><div class="empty-icon">▤</div><h2>Suas conversas aparecerão aqui</h2><p>Quando você começar uma conversa com alguém da comunidade, ela ficará disponível nesta tela.</p><button class="outline-button" data-page="conversations">Ver conversas</button></div>
+      <button class="back-button" data-page="home">← Início</button>
+      <h1 class="page-title">Chat</h1>
+      <div class="simple-panel"><span class="panel-icon">▤</span></div>
     </section>
 
     <section class="page interior-page" id="page-conversations" data-screen="conversations" hidden>
-      <button class="back-button" data-page="home">← Voltar ao início</button>
-      <div class="page-kicker">SP CONTROLA / MENSAGENS</div>
-      <h1 class="page-title">Conversas<span>.</span></h1>
-      <div class="empty-state"><div class="empty-icon">◎</div><h2>Nenhuma conversa por enquanto</h2><p>As conversas iniciadas com outros moradores serão listadas nesta página.</p></div>
+      <button class="back-button" data-page="home">← Início</button>
+      <h1 class="page-title">Conversas</h1>
+      <div class="simple-panel"><span class="panel-icon">◎</span></div>
     </section>
 
     <section class="page interior-page" id="page-profile" data-screen="profile" hidden>
-      <button class="back-button" data-page="home">← Voltar ao início</button>
-      <div class="page-kicker">SP CONTROLA / CONTA</div>
-      <h1 class="page-title">Meu perfil<span>.</span></h1>
-      <div class="profile-hero"><div class="profile-avatar">SP</div><div><h2>Seu perfil</h2><p>Entre ou crie uma conta para configurar suas informações.</p></div></div>
-      <div class="empty-state"><div class="empty-icon">◉</div><h2>Seu espaço na comunidade</h2><p>Suas publicações, informações e atividades ficarão reunidas nesta página.</p><button class="outline-button" data-page="login">Entrar na conta</button></div>
+      <button class="back-button" data-page="home">← Início</button>
+      <h1 class="page-title">Perfil</h1>
+      <div class="simple-panel profile-panel"><div class="profile-avatar">SP</div></div>
+      <button class="outline-button" data-page="login">Entrar na conta</button>
     </section>
 
     <section class="page interior-page" id="page-login" data-screen="login" hidden>
-      <button class="back-button" data-page="home">← Voltar ao início</button>
-      <div class="auth-card"><div class="page-kicker">SP CONTROLA / ACESSO</div><h1 class="page-title">Entrar<span>.</span></h1><label>E-mail<input type="email" placeholder="seuemail@exemplo.com"></label><label>Senha<input type="password" placeholder="Sua senha"></label><button class="primary-button" type="button">Entrar</button><p class="auth-switch">Ainda não tem conta? <button data-page="register">Cadastrar</button></p></div>
+      <button class="back-button" data-page="home">← Início</button>
+      <div class="auth-card">
+        <h1 class="page-title">Entrar</h1>
+        <label>E-mail<input type="email" placeholder="seuemail@exemplo.com" autocomplete="email"></label>
+        <label>Senha<input type="password" placeholder="Sua senha" autocomplete="current-password"></label>
+        <button class="primary-button" type="button">Entrar</button>
+        <p class="auth-switch">Ainda não tem conta? <button data-page="register">Cadastrar</button></p>
+      </div>
     </section>
 
     <section class="page interior-page" id="page-register" data-screen="register" hidden>
-      <button class="back-button" data-page="home">← Voltar ao início</button>
-      <div class="auth-card"><div class="page-kicker">SP CONTROLA / ACESSO</div><h1 class="page-title">Criar conta<span>.</span></h1><label>Nome<input type="text" placeholder="Seu nome"></label><label>E-mail<input type="email" placeholder="seuemail@exemplo.com"></label><label>Senha<input type="password" placeholder="Crie uma senha"></label><button class="primary-button" type="button">Cadastrar</button><p class="auth-switch">Já tem conta? <button data-page="login">Entrar</button></p></div>
+      <button class="back-button" data-page="home">← Início</button>
+      <div class="auth-card">
+        <h1 class="page-title">Criar conta</h1>
+        <label>Nome<input type="text" placeholder="Seu nome" autocomplete="name"></label>
+        <label>E-mail<input type="email" placeholder="seuemail@exemplo.com" autocomplete="email"></label>
+        <label>Senha<input type="password" placeholder="Crie uma senha" autocomplete="new-password"></label>
+        <button class="primary-button" type="button">Cadastrar</button>
+        <p class="auth-switch">Já tem conta? <button data-page="login">Entrar</button></p>
+      </div>
     </section>
   </main>
 
