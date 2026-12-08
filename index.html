@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="SP Controla: acompanhe o que acontece em São Paulo.">
+  <title>SP Controla | Sua cidade em tempo real</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Intro visual. A animação termina sozinha; não depende de JavaScript. -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro-glow"></div>
+    <img src="logo.png" alt="" class="intro-logo">
+    <span class="intro-wordmark">SP <b>CONTROLA</b></span>
+  </div>
+
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SP Controla, início">
+        <img src="logo.png" alt="Logo SP Controla">
+        <span>SP <b>CONTROLA</b></span>
+      </a>
+
+      <nav class="account-nav" aria-label="Navegação da conta">
+        <a href="#sobre">Sobre nós</a>
+        <a href="#entrar">Entrar</a>
+        <a class="register-link" href="#cadastrar">Cadastrar <span>↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="status-dot"></span> SÃO PAULO, CONECTADA</div>
+        <h1>A cidade acontece.<br><span>Você fica sabendo.</span></h1>
+        <p class="hero-copy">O que acontece no seu bairro também importa para a cidade inteira.</p>
+
+        <form class="search-wrap" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" placeholder="Pesquise por bairro, rua ou assunto..." aria-label="Pesquisar">
+          <button type="button" aria-label="Pesquisar">Buscar <span>↗</span></button>
+        </form>
+
+        <p class="access-note"><span class="lock-icon">⌑</span> Para ter acesso às publicações e às funções do site, você precisa <a href="#cadastrar">se cadastrar</a>.</p>
+      </section>
+
+      <section class="highlights" aria-label="Destaques da comunidade">
+        <div class="section-heading">
+          <div><span class="eyebrow">O QUE ESTÁ EM ALTA</span><h2>Em destaque</h2></div>
+          <a href="#explorar" class="subtle-link">Explorar <span>↗</span></a>
+        </div>
+        <div class="highlight-grid">
+          <article class="highlight-card">
+            <div class="card-top"><span class="mini-icon">✳</span><span class="trend">EM ALTA</span></div>
+            <strong>Mais populares</strong>
+            <p>Publicações que estão movimentando a cidade.</p>
+            <span class="card-arrow">↗</span>
+          </article>
+          <article class="highlight-card">
+            <div class="card-top"><span class="mini-icon">◎</span><span class="trend">COMUNIDADE</span></div>
+            <strong>Mais comentadas</strong>
+            <p>Conversas que ganharam destaque nos bairros.</p>
+            <span class="card-arrow">↗</span>
+          </article>
+          <article class="highlight-card">
+            <div class="card-top"><span class="mini-icon">◷</span><span class="trend">ÚLTIMOS 30 DIAS</span></div>
+            <strong>Em evidência</strong>
+            <p>Assuntos relevantes que marcaram o último mês.</p>
+            <span class="card-arrow">↗</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="feed-preview" id="explorar">
+        <div class="section-heading feed-heading">
+          <div><span class="eyebrow">ACOMPANHE A CIDADE</span><h2>O que está acontecendo</h2></div>
+          <span class="feed-caption"><i></i> Visão geral de São Paulo</span>
+        </div>
+        <div class="locked-feed">
+          <div class="lock-orbit"><span>⌑</span></div>
+          <h3>Tem muita coisa acontecendo por aqui.</h3>
+          <p>Crie sua conta para acompanhar publicações, conversar com moradores e participar da comunidade.</p>
+          <a href="#cadastrar" class="primary-cta">Criar minha conta <span>↗</span></a>
+          <span class="locked-footnote">É rápido e gratuito</span>
+        </div>
+      </section>
+    </main>
+
+    <footer id="sobre">
+      <span>© 2026 SP Controla</span>
+      <span>Feito para conectar São Paulo.</span>
+    </footer>
+  </div>
+
+  <nav class="dock" aria-label="Menu principal">
+    <a class="dock-item active" href="#"><span class="dock-icon">⌂</span><small>Início</small></a>
+    <a class="dock-item" href="#filtros"><span class="dock-icon">☷</span><small>Filtros</small></a>
+    <a class="dock-item" href="#mapa"><span class="dock-icon">⌖</span><small>Mapa</small></a>
+    <a class="publish-button" href="#publicar" aria-label="Publicar"><span>＋</span></a>
+    <a class="dock-item" href="#chat"><span class="dock-icon">▤</span><small>Chat</small></a>
+    <a class="dock-item" href="#perfil"><span class="dock-icon">◉</span><small>Perfil</small></a>
+    <a class="dock-item" href="#configuracoes"><span class="dock-icon">⚙</span><small>Ajustes</small></a>
+  </nav>
+</body>
+</html>
